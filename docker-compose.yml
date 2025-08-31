@@ -1,0 +1,20 @@
+services:
+  app:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    image: vrsoftbr/simsync:2.2.1
+    container_name: simsync
+    restart: always
+    volumes:
+      - ./volumes/state.db:/app/volumes/state.db
+      - ./volumes/logs:/app/volumes/logs
+      - ./volumes/config.ini:/app/volumes/config.ini
+      - ../vr.properties:/app/vr.properties #Pode ser necessario alteração
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VR_CONFIG_PATH=/app/vr.properties
+      - DB_CONFIG_PATH=/app/volumes/state.db
+      - LOG_DIR=/app/volumes/logs
+      - LOG_FILE=monitoring.log
+      - API_ENDPOINT=https://api.mobilesim.com.br
